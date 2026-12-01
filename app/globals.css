@@ -48,10 +48,12 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);
   color:var(--navy);letter-spacing:.22em;line-height:1}
 .logo .sub{display:block;font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
   font-weight:600;margin-top:3px;white-space:nowrap}
-.nav-links{display:flex;align-items:center;gap:32px}
-.nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:.2s;cursor:pointer}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:.2s;cursor:pointer;white-space:nowrap}
 .nav-links a:hover{color:var(--navy)}
 .nav-cta{display:flex;align-items:center;gap:12px}
+.nav-cta .btn{padding:12px 20px}
+header.nav .wrap{max-width:1280px}
 .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
 .burger span{width:24px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
 .mobile-menu{display:none;flex-direction:column;padding:16px 24px 26px;gap:2px;
@@ -275,7 +277,10 @@ footer{background:var(--navy-3);color:#fff;padding:64px 0 32px}
 .tst-author{font-weight:600;font-size:14.5px;color:var(--navy)}
 .tst-date{font-weight:400;color:var(--muted);font-size:13px}
 
-@media(max-width:860px){
+@media(max-width:1240px){
+  .nav-cta .btn-ghost{display:none}
+}
+@media(max-width:1080px){
   .nav-links,.nav-cta{display:none}
   .burger{display:flex}
 }
