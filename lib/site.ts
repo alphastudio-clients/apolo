@@ -7,7 +7,7 @@ export const site = {
   city: "Microcentro, Buenos Aires",
   whatsappNumber: "5491173658969", // formato internacional sin + ni espacios
   whatsappDisplay: "+54 11 7365 8969",
-  email: "info@apolocentrocapilar.com",
+  email: "info@apolocentro.com.ar", // único lugar donde se define el mail de contacto
   hours: "Lunes a viernes · 9 a 18 hs · Sábados · 9 a 14 hs",
   hoursShort: "Lun a Vie 9 a 18 · Sáb 9 a 14 hs",
   // Recepción de Microcentro (para llamadas). El WhatsApp es otro número.

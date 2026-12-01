@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { site } from "@/lib/site";
 
 /**
  * Endpoint que recibe los leads del calificador.
@@ -12,7 +13,7 @@ import { NextResponse } from "next/server";
  *
  *   LEAD_WEBHOOK_URL   → URL de un webhook (Make, Zapier, n8n, Google Apps Script...).
  *   RESEND_API_KEY     → API key de Resend para enviar el lead por email.
- *   LEAD_EMAIL_TO      → email destino (por defecto info@apolocentrocapilar.com).
+ *   LEAD_EMAIL_TO      → email destino (por defecto site.email, ver lib/site.ts).
  *   LEAD_EMAIL_FROM    → remitente verificado en Resend (por defecto onboarding@resend.dev).
  *
  * Si no hay nada configurado, igual responde OK y deja el lead en los logs de Vercel,
@@ -96,7 +97,7 @@ export async function POST(req: Request) {
 
   // 3) Email por Resend
   if (process.env.RESEND_API_KEY) {
-    const to = process.env.LEAD_EMAIL_TO || "info@apolocentrocapilar.com";
+    const to = process.env.LEAD_EMAIL_TO || site.email;
     const from = process.env.LEAD_EMAIL_FROM || "Apolo Web <onboarding@resend.dev>";
     const html = `
       <h2>Nuevo lead — ${lead.clasificacion || ""}</h2>
